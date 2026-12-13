@@ -3,11 +3,18 @@
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
+import rehypeKatex from 'rehype-katex';
+import remarkMath from 'remark-math';
+import { UNDER_CONSTRUCTION } from './src/consts.ts';
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://example.com',
-	integrations: [mdx(), sitemap()],
+	site: 'https://callmelucian.github.io',
+	integrations: [mdx(), sitemap({ filter: () => !UNDER_CONSTRUCTION })],
+	markdown: {
+		remarkPlugins: [remarkMath],
+		rehypePlugins: [rehypeKatex],
+	},
 	fonts: [
 		{
 			provider: fontProviders.local(),

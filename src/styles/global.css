@@ -26,14 +26,14 @@ body {
 	word-wrap: break-word;
 	overflow-wrap: break-word;
 	color: rgb(var(--gray-dark));
-	font-size: 20px;
+	font-size: 16px;
 	line-height: 1.7;
 }
 main {
 	width: 720px;
-	max-width: calc(100% - 2em);
+	max-width: calc(100% - 0.5em);
 	margin: auto;
-	padding: 3em 1em;
+	padding: 3em 0.25em;
 }
 h1,
 h2,
@@ -115,10 +115,10 @@ hr {
 }
 @media (max-width: 720px) {
 	body {
-		font-size: 18px;
+		font-size: 14px;
 	}
 	main {
-		padding: 1em;
+		padding: 1em 0.25em;
 	}
 }
 
