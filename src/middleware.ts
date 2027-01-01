@@ -10,9 +10,9 @@ const page = `<!DOCTYPE html>
 <title>${SITE_TITLE}: coming soon</title>
 <style>
 	body { margin: 0; min-height: 100vh; display: grid; place-items: center;
-		font-family: system-ui, sans-serif; background: #f5f6f8; color: #222939; text-align: center; }
+		font-family: system-ui, sans-serif; background: #f7faff; color: #0a2f7d; text-align: center; }
 	h1 { font-size: 2rem; margin: 0 0 .5rem; }
-	p { color: #60739f; margin: 0; }
+	p { color: #54688a; margin: 0; }
 </style>
 </head>
 <body>

@@ -4,14 +4,18 @@ interface Props {
 }
 
 const { date } = Astro.props;
+
+const month = date.toLocaleDateString('en-US', { month: 'short' });
+const day = date.getDate();
+const year = date.getFullYear();
+
+function getOrdinal(n: number): string {
+	const s = ['th', 'st', 'nd', 'rd'];
+	const v = n % 100;
+	return n + (s[(v - 20) % 10] || s[v] || s[0]);
+}
+
+const formattedDate = `${month} ${getOrdinal(day)}, ${year}`;
 ---
 
-<time datetime={date.toISOString()}>
-	{
-		date.toLocaleDateString('en-us', {
-			year: 'numeric',
-			month: 'short',
-			day: 'numeric',
-		})
-	}
-</time>
+<time datetime={date.toISOString()}>{formattedDate}</time>

@@ -1,48 +1,91 @@
 ---
-import { SITE_TITLE } from '../consts';
 import HeaderLink from './HeaderLink.astro';
 ---
 
-<header>
+<header id="site-header">
 	<nav>
-		<h2><a href="/">{SITE_TITLE}</a></h2>
-		<div class="internal-links">
-			<HeaderLink href="/">Home</HeaderLink>
-			<HeaderLink href="/blog">Blog</HeaderLink>
-			<HeaderLink href="/about">About</HeaderLink>
-		</div>
-
+		<HeaderLink href="/">Home</HeaderLink>
+		<HeaderLink href="/blog">Blogs</HeaderLink>
+		<HeaderLink href="/about">About</HeaderLink>
 	</nav>
 </header>
+<script>
+	// Light text while the nav floats over the banner's dark part, dark text after it.
+	const header = document.getElementById('site-header');
+	const hero = document.querySelector<HTMLElement>('.hero');
+
+	if (header) {
+		const update = () => {
+			const onLight =
+				!hero || header.getBoundingClientRect().bottom > hero.getBoundingClientRect().top + hero.offsetHeight * 0.6;
+			header.classList.toggle('on-light', onLight);
+		};
+		update();
+		window.addEventListener('scroll', update, { passive: true });
+		window.addEventListener('resize', update);
+	}
+</script>
 <style>
 	header {
+		position: sticky;
+		top: 0;
+		z-index: 100;
+		box-sizing: border-box;
+		height: var(--nav-height);
 		margin: 0;
-		padding: 0 1em;
-		background: white;
-		box-shadow: 0 2px 8px rgba(var(--black), 5%);
+		padding: 0 1rem;
+		/* Blur only, no tint: over the banner the bar has no visible edge. */
+		background: rgba(247, 250, 255, 0);
+		backdrop-filter: blur(16px);
+		-webkit-backdrop-filter: blur(16px);
+		border-bottom: 1px solid transparent;
+		transition: background-color 0.3s ease, border-color 0.3s ease;
 	}
-	h2 {
-		margin: 0;
-		font-size: 1em;
-	}
-
-	h2 a,
-	h2 a.active {
-		text-decoration: none;
+	header.on-light {
+		background: rgba(247, 250, 255, 0.68);
+		border-bottom-color: var(--border);
 	}
 	nav {
 		display: flex;
+		height: 100%;
 		align-items: center;
-		justify-content: space-between;
+		justify-content: center;
+		gap: 3rem;
 	}
-	nav a {
-		padding: 1em 0.5em;
-		color: var(--black);
-		border-bottom: 4px solid transparent;
+	nav :global(a) {
+		padding: 0.75rem 0.6rem 0.65rem;
+		font-family: 'EB Garamond', serif;
+		font-style: italic;
+		font-size: 1.2rem;
+		font-weight: 400;
+		line-height: 1.2;
+		color: rgba(255, 255, 255, 0.78);
+		border-bottom: 2.5px solid transparent;
+		text-decoration: none;
+		transition: color 0.15s ease, opacity 0.15s ease, border-color 0.15s ease;
+	}
+	nav :global(a:hover) {
+		color: #ffffff;
 		text-decoration: none;
 	}
-	nav a.active {
+	nav :global(a.active) {
+		color: #ffffff;
+		border-bottom-color: var(--accent-bright);
 		text-decoration: none;
-		border-bottom-color: var(--accent);
+	}
+	.on-light nav :global(a) {
+		color: rgba(var(--black), 0.78);
+	}
+	.on-light nav :global(a:hover),
+	.on-light nav :global(a.active) {
+		color: var(--accent-dark);
+	}
+	@media (max-width: 480px) {
+		nav {
+			gap: 1.5rem;
+		}
+		nav :global(a) {
+			font-size: 1.1rem;
+		}
 	}
 </style>

@@ -6,14 +6,20 @@ import { defineConfig, fontProviders } from 'astro/config';
 import rehypeKatex from 'rehype-katex';
 import remarkMath from 'remark-math';
 import { UNDER_CONSTRUCTION } from './src/consts.ts';
+import rehypeImageGallery from './src/plugins/rehype-image-gallery.mjs';
+import remarkVideo from './src/plugins/remark-video.mjs';
+import { blogMediaIntegration, blogMediaPlugin } from './src/plugins/vite-blog-media.mjs';
 
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://callmelucian.github.io',
-	integrations: [mdx(), sitemap({ filter: () => !UNDER_CONSTRUCTION })],
+	integrations: [mdx(), sitemap({ filter: () => !UNDER_CONSTRUCTION }), blogMediaIntegration()],
 	markdown: {
-		remarkPlugins: [remarkMath],
-		rehypePlugins: [rehypeKatex],
+		remarkPlugins: [remarkMath, remarkVideo],
+		rehypePlugins: [rehypeKatex, rehypeImageGallery],
+	},
+	vite: {
+		plugins: [blogMediaPlugin()],
 	},
 	fonts: [
 		{
